@@ -88,11 +88,13 @@
 
   /* ---------- language ---------- */
   document.querySelectorAll('[data-i18n]').forEach(el => { english[el.dataset.i18n] = window.HONEY_ENGLISH?.[el.dataset.i18n] ?? el.textContent; });
-  ATTRS.forEach(([key, attr]) => document.querySelectorAll('[' + key + ']').forEach(el => { englishAttributes[el.getAttribute(key)] = el.getAttribute(attr); }));
+  ATTRS.forEach(([key, attr]) => document.querySelectorAll('[' + key + ']').forEach(el => { const id = el.getAttribute(key); englishAttributes[id] = window.HONEY_EN_ATTRIBUTES?.[id] ?? el.getAttribute(attr); }));
   const description = document.querySelector('meta[name="description"]');
   const titleKey = document.body.dataset.titleKey;
   const meta = {
-    en: { title: document.title, description: description && description.content },
+    // fr.html is served in French, so the homepage's English title and description come from the compiled copy.
+    en: titleKey ? { title: document.title, description: description && description.content }
+      : { title: window.HONEY_ENGLISH?.['story.meta.title'] ?? document.title, description: window.HONEY_ENGLISH?.['story.meta.description'] ?? (description && description.content) },
     fr: titleKey ? { title: french[titleKey] } : { title: french['story.meta.title'], description: french['story.meta.description'] }
   };
   let language = 'en';

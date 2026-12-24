@@ -462,6 +462,8 @@ window.HONEY_ENGLISH = {
   "letter.privacy": "How we handle it",
   "story.footer.tagline": "ESG that wins clients.",
   "footer.privacy": "Privacy & site information",
+  "story.meta.title": "honeybees.consulting · Turn ESG into your competitive edge",
+  "story.meta.description": "CSR and ESG consulting for companies. honeybees.consulting turns ESG into a competitive edge: ratings, data, reporting and impact projects that win clients.",
   "cpage.label": "Contact",
   "cpage.t1": "Let’s get",
   "cpage.t2": "in touch.",

@@ -10,6 +10,10 @@ const tagPattern = /(<([a-z][\w-]*)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\
 for (const name of ['index.html', 'contact.html', 'resources.html', 'privacy.html']) {
   const html = await fs.readFile(path.join(root, 'dist', name), 'utf8');
   for (const match of html.matchAll(tagPattern)) english[match[3]] = decode(match[4]);
+  if (name === 'index.html') {
+    english['story.meta.title'] = decode(html.match(/<title>([^<]*)<\/title>/)[1]);
+    english['story.meta.description'] = decode(html.match(/<meta name="description" content="([^"]*)"/)[1]);
+  }
   for (const [key, attribute] of [['data-i18n-aria', 'aria-label'], ['data-i18n-alt', 'alt'], ['data-i18n-placeholder', 'placeholder']]) {
     for (const tag of html.matchAll(/<[^>]+>/g)) {
       const id = tag[0].match(new RegExp(key + '="([^"]+)"'));
