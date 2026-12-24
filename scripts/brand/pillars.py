@@ -279,9 +279,9 @@ def _card(x, y, w, h):
 def _chart(kind):
     if kind == "ratings":    # a score that climbs into the green
         return (_card(214, 52, 236, 248)
-                + f'<text x="242" y="102" {F} font-size="16" fill="{MUTED}" letter-spacing="1.5">CSR SCORE</text>'
-                + f'<text x="240" y="176" {F} font-size="76" fill="#4F7A45">78</text><text x="336" y="176" {F} font-size="24" fill="{MUTED}">/100</text>'
-                + "".join(f'<rect x="{244 + i * 58}" y="{278 - h}" width="40" height="{h}" rx="7" fill="{c}" stroke="{INK}" stroke-width="3"/>' for i, (h, c) in enumerate(((34, CLAY), (58, POLLEN), (82, "#4F7A45"))))
+                + f'<path d="M242 88h90" stroke="{INK}" stroke-width="8" stroke-linecap="round"/>'
+                + "".join(f'<rect x="{244 + i * 62}" y="{272 - h}" width="44" height="{h}" rx="7" fill="{c}" stroke="{INK}" stroke-width="3"/>' for i, (h, c) in enumerate(((52, CLAY), (92, POLLEN), (140, "#4F7A45"))))
+                + f'<path d="M236 274H432" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>'
                 + f'<circle cx="420" cy="88" r="20" fill="#4F7A45" stroke="{INK}" stroke-width="3"/><path d="M410 88l7 7 13-14" fill="none" stroke="{PAPER}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
     if kind == "data":       # a dashboard that goes up
         bars = ((60, TEAL), (96, FOREST), (78, TEAL), (132, POLLEN))
@@ -297,11 +297,10 @@ def _chart(kind):
                 + f'<rect x="240" y="76" width="104" height="20" rx="6" fill="{FOREST}"/>'
                 + f'<circle cx="286" cy="158" r="36" fill="none" stroke="{LINE}" stroke-width="20"/>'
                 + f'<path d="M286 122a36 36 0 1 1-34.2 47.1" fill="none" stroke="{TEAL}" stroke-width="20"/><path d="M251.8 169.1A36 36 0 0 1 286 122" fill="none" stroke="{POLLEN}" stroke-width="20"/>'
-                + f'<text x="342" y="154" {F} font-size="26" fill="{TEAL}">-32%</text><text x="344" y="176" {F} font-size="13" fill="{MUTED}" letter-spacing="1">CO₂</text>'
+                + "".join(f'<path d="M346 {140 + i * 24}h{w}" stroke="{c}" stroke-width="9" stroke-linecap="round"/>' for i, (w, c) in enumerate(((72, TEAL), (48, POLLEN))))
                 + "".join(f'<path d="M242 {226 + i * 22}h{w}" stroke="{LINE}" stroke-width="9" stroke-linecap="round"/>' for i, w in enumerate((176, 140, 160))))
     # impact: emissions come down year after year
     return (_card(214, 52, 236, 248)
-            + f'<text x="240" y="98" {F} font-size="16" fill="{MUTED}" letter-spacing="1.5">CO₂ / YEAR</text>'
             + "".join(f'<rect x="{244 + i * 60}" y="{272 - h}" width="42" height="{h}" rx="7" fill="{c}" stroke="{INK}" stroke-width="3"/>' for i, (h, c) in enumerate(((140, CLAY), (96, POLLEN), (52, "#4F7A45"))))
             + f'<path d="M236 274H432" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>'
             + f'<path d="M378 92l40 40M420 100v34h-34" fill="none" stroke="#4F7A45" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>')

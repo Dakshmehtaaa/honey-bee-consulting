@@ -16,7 +16,7 @@
     'CDP': ['https://www.cdp.net/', 'cdp.webp'],
     'GRI': ['https://www.globalreporting.org/', 'gri.webp']
   };
-  const TERM_BLOCKS = '.chapter-text, .compete-key [data-i18n], .loop-panel p, .pd-body';
+  const TERM_BLOCKS = '.chapter-text, .pd-body';
   const termPattern = new RegExp('\\b(' + Object.keys(TERMS).map(t => t.replace(' ', '\\s')).join('|') + ')\\b', 'g');
   function markTerms(block) {
     const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
@@ -157,14 +157,6 @@
     }), { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
     chapters.forEach(c => io.observe(c));
   } else chapters.forEach(c => c.classList.add('in-view'));
-  // "Compliant only" gets crossed out, then the tick card follows, once the pair itself is on screen.
-  const contrast = document.querySelector('.contrast');
-  if (contrast) {
-    if ('IntersectionObserver' in window) {
-      const cio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { contrast.classList.add('is-drawn'); cio.disconnect(); } }, { threshold: .6 });
-      cio.observe(contrast);
-    } else contrast.classList.add('is-drawn');
-  }
   // The hero waits for the loader so its blooms are seen.
   const hero = document.querySelector('.hero');
   if (hero) requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('in-view')));
@@ -232,47 +224,6 @@
   };
   if (groundGoggles) { addEventListener('scroll', onScrollGoggles, { passive: true }); onScrollGoggles(); }
 
-  /* ---------- the loop: Environment → People → Proof → Clients ---------- */
-  const loop = document.querySelector('[data-loop]');
-  let loopRestart = null;
-  if (loop) {
-    const ring = loop.querySelector('.loop-ring');
-    const nodes = [...loop.querySelectorAll('.loop-node')];
-    const panels = [...loop.querySelectorAll('.loop-panel')];
-    let index = 0, angle = 0, timer = 0, landing = 0, seen = false, held = false;
-    // the step lights up a little more once the bee has landed on it (the flight takes 1s)
-    const land = () => {
-      clearTimeout(landing);
-      nodes.forEach(n => n.classList.remove('is-landed'));
-      landing = setTimeout(() => nodes[index].classList.add('is-landed'), root.classList.contains('motion') ? 950 : 0);
-    };
-    // The bee only ever flies forward round the ring, however far it has to go.
-    const select = i => {
-      angle += ((i - index + nodes.length) % nodes.length) * (360 / nodes.length);
-      index = i;
-      ring.style.setProperty('--angle', angle + 'deg');
-      ring.style.setProperty('--flip', i >= nodes.length / 2 ? -1 : 1);
-      nodes.forEach((n, k) => { n.classList.toggle('is-active', k === i); n.setAttribute('aria-pressed', String(k === i)); });
-      panels.forEach((p, k) => p.classList.toggle('is-active', k === i));
-      land();
-    };
-    const schedule = () => {
-      clearTimeout(timer);
-      if (seen && !held && root.classList.contains('motion')) timer = setTimeout(() => { select((index + 1) % nodes.length); schedule(); }, 4200);
-    };
-    loopRestart = schedule;
-    land();
-    nodes.forEach((n, k) => n.addEventListener('click', () => { select(k); schedule(); }));
-    const hold = on => () => { held = on; schedule(); };
-    loop.addEventListener('pointerenter', hold(true));
-    loop.addEventListener('pointerleave', hold(false));
-    loop.addEventListener('focusin', hold(true));
-    loop.addEventListener('focusout', e => { if (!loop.contains(e.relatedTarget)) hold(false)(); });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => { seen = e.isIntersecting; schedule(); }, { threshold: .35 }).observe(loop);
-    }
-  }
-
   /* ---------- the messenger looks at you ---------- */
   const messenger = document.querySelector('.messenger-svg');
   const pupils = messenger && messenger.querySelector('.pupils');
@@ -298,7 +249,6 @@
       if (flies) { placed = false; measure(); kick(); }
     }
     onScrollGoggles();
-    if (loopRestart) loopRestart();
   }
   if (sw) {
     sw.addEventListener('click', () => {
@@ -319,23 +269,6 @@
     document.querySelectorAll('.res-card').forEach(card => { card.hidden = stage !== 'all' && card.dataset.stage !== stage; });
   });
 
-  /* ---------- how we help: the card row scrolls sideways when it doesn't fit ---------- */
-  const track = document.getElementById('crew-track');
-  if (track) {
-    const prev = document.querySelector('.rail-prev'), next = document.querySelector('.rail-next');
-    const ends = () => {
-      const max = track.scrollWidth - track.clientWidth - 2;
-      prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= max;
-    };
-    const go = dir => track.scrollBy({ left: dir * track.clientWidth * .8, behavior: root.classList.contains('calm') ? 'auto' : 'smooth' });
-    prev.addEventListener('click', () => go(-1));
-    next.addEventListener('click', () => go(1));
-    track.addEventListener('scroll', ends, { passive: true });
-    addEventListener('resize', ends);
-    ends();
-  }
-
   /* ---------- how we help: a card opens its service panel (the link still works without JavaScript) ---------- */
   const dialog = document.getElementById('pillar-dialog');
   if (dialog && typeof dialog.showModal === 'function') {
@@ -350,7 +283,6 @@
       dialog.style.setProperty('--tone', tint.getPropertyValue('--tone'));
       media.replaceChildren(card.querySelector('.pv').cloneNode(true));
       media.classList.add('pv-play');
-      dialog.querySelector('.pd-tag').textContent = card.querySelector('.crew-tag').textContent.trim().replace(/^(\d+)/, '$1 · ');
       dialog.querySelector('#pillar-title').textContent = card.querySelector('h3').textContent;
       const body = dialog.querySelector('.pd-body');
       body.textContent = (card.querySelector('.crew-more') || card.querySelector('.crew-body')).textContent;

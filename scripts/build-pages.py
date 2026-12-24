@@ -49,8 +49,9 @@ def header(page):
         <span class="brand-word">honeybees<span class="brand-sub">CONSULTING</span></span>
       </a>
       <nav class="top-nav" id="top-nav" aria-label="Main navigation" data-i18n-aria="nav.label">
+        <a href="{to('#help')}"{lang} data-i18n="story.nav.help">What we do</a>
         <a href="{to('#compete')}"{lang} data-i18n="story.nav.why">Why ESG</a>
-        <a href="{to('#help')}"{lang} data-i18n="story.nav.help">How we help</a>
+        <a href="{to('#about')}"{lang} data-i18n="story.nav.about">Who we are</a>
         <a href="resources.html" data-lang-link{cur('resources.html')} data-i18n="story.nav.resources">Resources</a>
         <a class="nav-cta" href="contact.html" data-lang-link{cur('contact.html')} data-i18n="story.nav.contact">Contact</a>
       </nav>

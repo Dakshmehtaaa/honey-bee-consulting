@@ -37,7 +37,7 @@ def hero():
     """The hive (a straw skep) on its branch. The art is anchored to the right edge of the screen, so the branch
     runs off the right of the canvas; the meadow under it is a separate full-width strip (hero_land)."""
     W, H = 760, 700
-    s = [f'<circle cx="470" cy="300" r="250" fill="#FBF1D3"/>', glow(470, 300, 330)]
+    s = [f'<circle cx="470" cy="300" r="250" fill="#FBE7A6"/>']  # one flat sun, no glow
     s.append(branch("M792,58 C700,62 600,86 500,100 S330,108 236,136",
                     sw=3.4, leaves=((300, 124, -150, 50), (372, 108, -28, 44), (640, 70, -150, 46), (712, 62, -24, 42), (540, 92, 18, 36))))
     # the hive: a straw skep hanging from the branch on a short twist of rope
@@ -133,7 +133,6 @@ def compete():
     s = [hill(f"M0,{H} V342 C300,322 620,334 900,340 C1200,348 1500,326 1800,334 C2050,340 2250,326 {W},332 V{H} Z", "url(#g-hill-a)"),
          hill(f"M0,{H} V386 C340,370 700,380 1000,390 C1300,400 1660,382 1980,388 C2180,392 2300,384 {W},386 V{H} Z", "url(#g-hill-b)")]
     gx, gw, gb = COMPETE_GOLD
-    s.append(f'<g class="lit">{glow(gx + 10, g - 150, 230)}</g>')
     for i, (x, w, boxes) in enumerate(COMPETE_HIVES):
         if (x, w, boxes) == COMPETE_GOLD:
             continue
